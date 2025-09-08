@@ -17,9 +17,7 @@ accelerate launch \
     --config_file configs/zero3.yaml \
     sft_train.py \
     --config configs/sft_lora.yaml \
-    --model_name_or_path swiss-ai/Apertus-8B-2509 \
-    --packing true packing_strategy wrapped \
-    --run_name apertus-8b-2509 \
+    --model_name_or_path swiss-ai/Apertus-8B-Instruct-2509 \
 """
 
 from datasets import load_dataset
@@ -40,8 +38,9 @@ def main(script_args, training_args, model_args):
     # ------------------------
     # Load model & tokenizer
     # ------------------------
-    store_base_dir = os.getenv("STORE")
-   
+    #Set base directory to store model
+    store_base_dir = "./" #os.getenv("STORE")
+    
     model_kwargs = dict(
         torch_dtype=model_args.torch_dtype,
         use_cache=False if training_args.gradient_checkpointing else True,
